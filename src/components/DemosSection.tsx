@@ -36,6 +36,9 @@ interface DemosSectionProps {
   onTabChange: (tab: DemoCategory) => void;
   steps: Record<DemoCategory, 'form' | 'preview'>;
   onStepChange: (category: DemoCategory, step: 'form' | 'preview') => void;
+  hideHeader?: boolean;
+  hideTabSelector?: boolean;
+  sectionId?: string;
 }
 
 const TAB_ITEMS: { id: DemoCategory; label: string; icon: React.ReactNode }[] = [
@@ -50,6 +53,9 @@ export const DemosSection: React.FC<DemosSectionProps> = ({
   onTabChange,
   steps,
   onStepChange,
+  hideHeader = false,
+  hideTabSelector = false,
+  sectionId = 'demonstracoes',
 }) => {
   const setCategoryStep = (category: DemoCategory, step: 'form' | 'preview') => {
     onStepChange(category, step);
@@ -251,49 +257,57 @@ export const DemosSection: React.FC<DemosSectionProps> = ({
 
   return (
     <section
-      id="demonstracoes"
-      className="scroll-mt-16 sm:scroll-mt-20 py-14 sm:py-20 border-b border-ivory-border bg-ivory"
+      id={sectionId}
+      className={
+        hideHeader
+          ? 'scroll-mt-16 sm:scroll-mt-20 pt-6 pb-12 sm:pb-16 border-b border-ivory-border bg-ivory'
+          : 'scroll-mt-16 sm:scroll-mt-20 py-14 sm:py-20 border-b border-ivory-border bg-ivory'
+      }
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-8 sm:mb-10">
-          <p className="text-sm font-medium text-copper mb-2">
-            Demonstração interativa
-          </p>
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-petrol-deep tracking-tight text-balance">
-            Veja o que chega ao seu WhatsApp.
-          </h2>
-          <p className="text-base text-slate-body mt-3 leading-relaxed">
-            Escolha seu ramo e faça o teste como se fosse seu cliente. No final, veja a mensagem que sua equipe receberia.
-          </p>
-        </div>
+        {!hideHeader && (
+          <div className="max-w-2xl mb-8 sm:mb-10">
+            <p className="text-sm font-medium text-copper mb-2">
+              Demonstração interativa
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-petrol-deep tracking-tight text-balance">
+              Veja o que chega ao seu WhatsApp.
+            </h2>
+            <p className="text-base text-slate-body mt-3 leading-relaxed">
+              Escolha seu ramo e faça o teste como se fosse seu cliente. No final, veja a mensagem que sua equipe receberia.
+            </p>
+          </div>
+        )}
 
         {/* Category selector tabs */}
-        <div
-          role="tablist"
-          aria-label="Ramos de demonstração"
-          className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-xl bg-ivory-warm mb-6"
-        >
-          {TAB_ITEMS.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => onTabChange(tab.id)}
-                className={`flex items-center justify-center gap-2 px-3 py-3 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                  isActive
-                    ? 'bg-petrol-deep text-ivory'
-                    : 'text-petrol-deep hover:bg-ivory'
-                }`}
-              >
-                {tab.icon}
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
+        {!hideTabSelector && (
+          <div
+            role="tablist"
+            aria-label="Ramos de demonstração"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-xl bg-ivory-warm mb-6"
+          >
+            {TAB_ITEMS.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => onTabChange(tab.id)}
+                  className={`flex items-center justify-center gap-2 px-3 py-3 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? 'bg-petrol-deep text-ivory'
+                      : 'text-petrol-deep hover:bg-ivory'
+                  }`}
+                >
+                  {tab.icon}
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Active demo container */}
         <div className="rounded-xl border border-ivory-border bg-white p-5 sm:p-8">

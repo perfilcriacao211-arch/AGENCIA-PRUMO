@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/instagram",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/instagram/",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -5,6 +5,8 @@ import {
   INITIAL_SELECTION_STATE,
   buildDemoWhatsAppUrl,
   buildGeneralWhatsAppUrl,
+  buildInstagramWhatsAppMessage,
+  buildInstagramWhatsAppUrl,
   buildProposalWhatsAppMessage,
   buildWhatsAppUrl,
   calculateTotals,
@@ -147,4 +149,23 @@ test('WhatsApp message builder reproduces exact items, optional fields, and targ
       'Olá, Allan! Conheci a Agência Prumo e quero saber qual solução combina com meu negócio.'
     )
   );
+});
+
+test('Instagram bio WhatsApp message handles default and segment-specific messages', () => {
+  const defaultMsg = buildInstagramWhatsAppMessage();
+  assert.equal(
+    defaultMsg,
+    'Olá! Vim pelo Instagram e queria ver como a Prumo pode ajudar meu negócio.'
+  );
+
+  const defaultUrl = buildInstagramWhatsAppUrl(null);
+  assert.ok(defaultUrl.startsWith('https://wa.me/5567993001864?text='));
+
+  const restaurantMsg = buildInstagramWhatsAppMessage('restaurante');
+  assert.ok(restaurantMsg.includes('Instagram'));
+  assert.ok(restaurantMsg.includes('restaurante, lanchonete ou pizzaria'));
+
+  const hotelUrl = buildInstagramWhatsAppUrl('hotel');
+  assert.ok(hotelUrl.startsWith('https://wa.me/5567993001864?text='));
+  assert.ok(decodeURIComponent(hotelUrl).includes('hotel ou pousada'));
 });

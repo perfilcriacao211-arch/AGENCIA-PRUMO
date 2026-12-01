@@ -9,6 +9,7 @@ import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { InstagramPage } from './components/InstagramPage';
 import { MobileFloatingBar } from './components/MobileFloatingBar';
 import { MyRequestSection } from './components/MyRequestSection';
 import { PackagesSection } from './components/PackagesSection';
@@ -33,6 +34,12 @@ import {
 
 const STORAGE_SELECTION_KEY = 'agencia-prumo-selection-v1';
 const STORAGE_CUSTOMER_KEY = 'agencia-prumo-customer-v1';
+const HOME_DOCUMENT_TITLE = 'Agência Prumo — Do Google ao WhatsApp para negócios locais';
+
+function normalizePath(rawPath: string): string {
+  const cleaned = rawPath.replace(/\/+$/, '');
+  return cleaned === '' ? '/' : cleaned;
+}
 
 function loadSavedSelection(): SelectionState {
   try {
@@ -57,7 +64,6 @@ function loadSavedSelection(): SelectionState {
         )
       : [];
 
-    // Re-run package inclusion cleanup in case saved state needs normalization
     if (selectedPackageId) {
       return selectPackage(
         { selectedPackageId: null, selectedServiceIds },
@@ -89,6 +95,9 @@ function loadSavedCustomer(): CustomerFormData {
 }
 
 export default function App() {
+  const [pathname, setPathname] = useState<string>(() =>
+    normalizePath(window.location.pathname)
+  );
   const [activeDemoTab, setActiveDemoTab] = useState<DemoCategory>('restaurante');
   const [demoSteps, setDemoSteps] = useState<Record<DemoCategory, 'form' | 'preview'>>({
     restaurante: 'form',
@@ -99,6 +108,22 @@ export default function App() {
   const [selection, setSelection] = useState<SelectionState>(loadSavedSelection);
   const [customer, setCustomer] = useState<CustomerFormData>(loadSavedCustomer);
   const [notice, setNotice] = useState<string | null>(null);
+
+  const isInstagramRoute = pathname === '/instagram';
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setPathname(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    document.title = isInstagramRoute
+      ? AGENCY_CONFIG.instagramBio.pageTitle
+      : HOME_DOCUMENT_TITLE;
+  }, [isInstagramRoute]);
 
   useEffect(() => {
     try {
@@ -115,6 +140,30 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [customer]);
+
+  const navigate = (to: string) => {
+    const [rawPath, rawHash] = to.split('#');
+    const nextPath = normalizePath(rawPath || '/');
+    const nextUrl = rawHash ? `${nextPath}#${rawHash}` : nextPath;
+
+    window.history.pushState({}, '', nextUrl);
+    setPathname(nextPath);
+
+    requestAnimationFrame(() => {
+      if (rawHash) {
+        const el = document.getElementById(rawHash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+  };
+
+  if (isInstagramRoute) {
+    return <InstagramPage onNavigate={navigate} />;
+  }
 
   const scrollToDemos = () => {
     const el = document.getElementById('demonstracoes');

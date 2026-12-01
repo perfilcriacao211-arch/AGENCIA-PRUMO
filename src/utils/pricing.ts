@@ -335,3 +335,22 @@ export function buildDemoWhatsAppUrl(demoCategory: DemoCategory): string {
 export function buildGeneralWhatsAppUrl(): string {
   return buildWhatsAppUrl(AGENCY_CONFIG.generalWhatsAppMessage);
 }
+
+export function buildInstagramWhatsAppMessage(selectedSegment?: DemoCategory | null): string {
+  if (!selectedSegment) {
+    return AGENCY_CONFIG.instagramBio.defaultWhatsAppMessage;
+  }
+
+  const segment = AGENCY_CONFIG.instagramBio.segments.find(
+    (item) => item.category === selectedSegment
+  );
+  if (!segment) {
+    return AGENCY_CONFIG.instagramBio.defaultWhatsAppMessage;
+  }
+
+  return `Olá! Vim pelo Instagram, vi o exemplo de ${segment.whatsappSegmentLabel} e queria ver como a Prumo pode ajudar meu negócio.`;
+}
+
+export function buildInstagramWhatsAppUrl(selectedSegment?: DemoCategory | null): string {
+  return buildWhatsAppUrl(buildInstagramWhatsAppMessage(selectedSegment));
+}

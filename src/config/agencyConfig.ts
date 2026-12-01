@@ -337,4 +337,76 @@ export const AGENCY_CONFIG = {
         'Pelas demonstrações interativas ou falando com Allan no WhatsApp.',
     },
   ] satisfies FaqItem[],
+  instagramBio: {
+    pageTitle: 'Agência Prumo | Soluções para o seu negócio',
+    heroTitle: 'Seu cliente viu seu negócio no Instagram. E agora?',
+    heroSubtitle:
+      'Ele quer ver o que você oferece, saber onde fica ou fazer um pedido. A Prumo organiza esse caminho para ele chegar ao seu WhatsApp já sabendo o que quer.',
+    heroPrimaryCta: 'Ver um exemplo para o meu negócio',
+    moments: [
+      'Ser encontrado na região',
+      'Apresentar o que você vende',
+      'Receber conversa pronta no WhatsApp',
+    ],
+    segmentsTitle: 'O que você tem hoje?',
+    segmentsSubtitle:
+      'Escolha seu ramo para abrir uma demonstração prática e ver como a mensagem chega ao WhatsApp.',
+    segments: [
+      {
+        category: 'restaurante' as DemoCategory,
+        title: 'Restaurante, lanchonete ou pizzaria',
+        description:
+          'O cliente escolhe os itens do cardápio, informa observações e entrega ou retirada. Você recebe o pedido organizado no WhatsApp.',
+        ctaLabel: 'Testar um pedido',
+        whatsappSegmentLabel: 'restaurante, lanchonete ou pizzaria',
+      },
+      {
+        category: 'hotel' as DemoCategory,
+        title: 'Hotel ou pousada',
+        description:
+          'O hóspede escolhe o quarto, as datas da estadia e o número de pessoas. A consulta já chega pronta para a recepção.',
+        ctaLabel: 'Ver exemplo de hotel',
+        whatsappSegmentLabel: 'hotel ou pousada',
+      },
+      {
+        category: 'lava-jato' as DemoCategory,
+        title: 'Lava-jato',
+        description:
+          'O motorista escolhe o serviço de lavagem, o tipo de veículo, o dia e o horário para consultar o agendamento.',
+        ctaLabel: 'Ver exemplo de lava-jato',
+        whatsappSegmentLabel: 'lava-jato',
+      },
+      {
+        category: 'marcenaria' as DemoCategory,
+        title: 'Outro comércio ou serviço',
+        description:
+          'O cliente escolhe o tipo de produto ou serviço, descreve o que precisa e envia o pedido de orçamento organizado.',
+        ctaLabel: 'Ver exemplo de negócio',
+        whatsappSegmentLabel: 'comércio ou serviço',
+      },
+    ],
+    moreHelpTitle: 'Onde a Prumo pode ajudar mais?',
+    moreHelpBlocks: [
+      {
+        title: 'Quando procuram por você no Google',
+        description:
+          'Com a revisão do Perfil da Empresa no Google (Perfil em Dia ou no pacote Presença Local), o cliente encontra seu endereço, horário de atendimento, fotos e contato certo no Google e no Mapa.',
+      },
+      {
+        title: 'Quando você quer alcançar mais gente da região',
+        description:
+          'Na Captação Local, a agência gerencia anúncios de pesquisa no Google Ads para buscas da sua cidade. A verba dos anúncios é definida com você e paga à parte da mensalidade de gestão.',
+      },
+      {
+        title: 'Quando chegam sempre as mesmas perguntas',
+        description:
+          'Reunir serviços, cardápio, fotos e horários na Vitrine Digital, junto do WhatsApp Profissional ou do Roteiro de Atendimento e Vendas, reduz a troca repetida de mensagens antes de fechar o pedido.',
+      },
+    ],
+    finalCtaTitle: 'Quer ver como ficaria no seu negócio?',
+    finalCtaButton: 'Conversar com a Prumo no WhatsApp',
+    finalSecondaryLink: 'Ver serviços e preços',
+    defaultWhatsAppMessage:
+      'Olá! Vim pelo Instagram e queria ver como a Prumo pode ajudar meu negócio.',
+  },
 } as const;

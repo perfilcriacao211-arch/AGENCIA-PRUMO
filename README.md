@@ -1,10 +1,10 @@
 # Agência Prumo
 
-Site comercial em React, TypeScript, Tailwind CSS e Vite para a Agência Prumo, com demonstrações interativas por segmento, seleção de pacotes e serviços avulsos, cálculo de investimento e encaminhamento para o WhatsApp.
+Site comercial em React, TypeScript, Tailwind CSS e Vite para a Agência Prumo, com demonstrações interativas por segmento, seleção de pacotes e serviços avulsos, cálculo de investimento, página de entrada `/instagram` para link da bio e encaminhamento para o WhatsApp.
 
 ## Publicação na Vercel
 
-Configure o projeto na Vercel com os parâmetros abaixo:
+O arquivo `vercel.json` garante o redirecionamento direto e o recarregamento da rota `/instagram` em produção. Configure o projeto na Vercel com os parâmetros abaixo:
 
 - **Framework Preset:** `Vite`
 - **Build Command:** `npm run build`
